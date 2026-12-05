@@ -13,15 +13,30 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 # BENCHMARK INVESTMENT - SIP POSTER GENERATOR
 # ==========================================
 
-BASE_DIR = Path(__file__).resolve().parent
-TEMPLATE_PATH = BASE_DIR / "assets" / "template.webp"
+from pathlib import Path
 
-st.set_page_config(
-    page_title="Benchmark Investment Poster Generator",
-    page_icon="📈",
-    layout="wide"
+BASE_DIR = Path(__file__).resolve().parent
+
+possible_templates = [
+    BASE_DIR / "assets" / "template.webp",
+    BASE_DIR / "assets" / "template.png",
+    BASE_DIR / "assets" / "template.jpg",
+    BASE_DIR / "template.webp",
+    BASE_DIR / "template.png",
+    BASE_DIR / "SIP Registration Investment Infographic.webp"
+]
+
+TEMPLATE_PATH = next(
+    (path for path in possible_templates if path.exists()),
+    None
 )
 
+if TEMPLATE_PATH is None:
+    st.error(
+        "Original poster not found. "
+        "Please upload the template image to the assets folder."
+    )
+    st.stop()
 # ==========================================
 # AMC LOGO DATABASE
 # ==========================================
