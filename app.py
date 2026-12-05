@@ -378,8 +378,8 @@ def generate_poster(
         client_name,
         CLIENT_BOX[2] - CLIENT_BOX[0] - 22,
         CLIENT_BOX[3] - CLIENT_BOX[1] - 8,
-        start_size=45,
-        min_size=27
+        start_size=58,
+        min_size=36
     )
 
     bbox = draw.multiline_textbbox(
@@ -456,8 +456,8 @@ def generate_poster(
             text,
             box[2] - box[0] - 12,
             box[3] - box[1] - 8,
-            start_size=34,
-            min_size=21
+            start_size=42,
+            min_size=27
         )
 
         bbox = draw.multiline_textbbox(
@@ -509,8 +509,8 @@ def generate_poster(
         draw,
         format_amount(amount1),
         AMOUNT1_BOX,
-        31,
-        20
+        48,
+        30
     )
 
     draw_centered_text(
@@ -525,8 +525,8 @@ def generate_poster(
         draw,
         format_amount(amount2),
         AMOUNT2_BOX,
-        31,
-        20
+        39,
+        25
     )
 
     # --------------------------------------
